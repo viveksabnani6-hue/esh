@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>will you be my valentine?</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #ff3366;
+  margin-bottom: 70px;
+}
+
+button {
+  font-size: 1.4rem;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  position: relative;
+  z-index: 3;
+}
+
+#no {
+  background: #ccc;
+  color: black;
+  position: absolute;
+  z-index: 2;
+}
+
+/* Love text */
+.love {
+  font-size: 2.4rem;
+  color: #ff3366;
+  animation: pop 0.6s infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bg-music" loop>
+  <source src="eshnudon.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+  <h1>will you be my valentine? 💘</h1>
+  <button id="yes">yes 💖</button>
+  <button id="no">no 😒</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const music = document.getElementById("bg-music");
+const main = document.getElementById("main");
+
+let scale = 1;
+
+/* 📳 vibration helper */
+function vibrate(pattern) {
+  if ("vibrate" in navigator) {
+    navigator.vibrate(pattern);
+  }
+}
+
+/* 🎶 fade-in music */
+music.volume = 0;
+music.play();
+
+const fadeIn = setInterval(() => {
+  if (music.volume < 1) {
+    music.volume += 0.05;
+  } else {
+    clearInterval(fadeIn);
+  }
+}, 200);
+
+/* 😏 evil NO button */
+noBtn.addEventListener("mouseover", () => {
+  vibrate([40, 30, 40]);
+
+  const yesRect = yesBtn.getBoundingClientRect();
+
+  scale -= 0.09;
+  if (scale < 0.28) scale = 0.28;
+
+  const offsetX = (Math.random() * 80) - 40;
+  const offsetY = (Math.random() * 60) - 30;
+  const rotate = (Math.random() * 30) - 15;
+
+  noBtn.style.left = yesRect.left + "px";
+  noBtn.style.top = yesRect.top + "px";
+  noBtn.style.transform = `
+    translate(${offsetX}px, ${offsetY}px)
+    scale(${scale})
+    rotate(${rotate}deg)
+  `;
+
+  if (scale <= 0.32) {
+    vibrate([80, 40, 80, 40, 120]);
+    noBtn.style.transform = "scale(0.28)";
+  }
+});
+
+/* 💖 YES clicked */
+yesBtn.addEventListener("click", () => {
+  vibrate([200, 100, 200, 100, 300]);
+
+  /* fade out slightly */
+  const fadeOut = setInterval(() => {
+    if (music.volume > 0.3) {
+      music.volume -= 0.05;
+    } else {
+      clearInterval(fadeOut);
+    }
+  }, 150);
+
+  main.innerHTML = `
+    <div class="love">
+      woowww yayyyy 😍💗<br>
+      i love youuuu 💖💖💖<br><br>
+      sending message… 💬✨
+    </div>
+  `;
+
+  createHearts();
+
+  setTimeout(() => {
+    const phone = "919785949417";
+    const msg = encodeURIComponent(
+      "yayyy!! 💖💐 i said YES 😍 you’re officially my valentine 🌹❤️ i love youuuu"
+    );
+    window.location.href = `https://wa.me/${phone}?text=${msg}`;
+  }, 2600);
+});
+
+/* 💗 hearts */
+function createHearts() {
+  const hearts = ["💗","💖","💘","❤️","💕"];
+  for (let i = 0; i < 45; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    h.style.fontSize = (Math.random() * 1.5 + 1.2) + "rem";
+    document.body.appendChild(h);
+  }
+}
+</script>
+
+</body>
+</html>
