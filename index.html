@@ -115,8 +115,27 @@ function vibrate(pattern) {
 }
 
 /* 🎶 fade-in music */
-music.volume = 0;
-music.play();
+let musicStarted = false;
+
+function startMusic() {
+  if (musicStarted) return;
+  musicStarted = true;
+
+  music.volume = 0;
+  music.play();
+
+  const fadeIn = setInterval(() => {
+    if (music.volume < 1) {
+      music.volume += 0.05;
+    } else {
+      clearInterval(fadeIn);
+    }
+  }, 200);
+}
+
+/* start music on first touch / click */
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
 
 const fadeIn = setInterval(() => {
   if (music.volume < 1) {
